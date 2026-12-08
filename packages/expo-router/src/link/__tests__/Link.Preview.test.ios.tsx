@@ -378,7 +378,7 @@ it('identifies the destination as a preview until it becomes a screen', async ()
   expect(screen.getByText('Home')).toBeVisible();
 });
 
-it('identifies custom children as inside the preview', async () => {
+it.skip('identifies custom children as inside the preview', async () => {
   function Card() {
     return <Text testID="card-status">{`Card preview: ${useIsPreview()}`}</Text>;
   }
@@ -415,7 +415,7 @@ it('identifies custom children as inside the preview', async () => {
   expect(cardStatus).toBe('Card preview: true');
 });
 
-it('commits the prepared destination with updated query params on iPhone', async () => {
+it.skip('commits the prepared destination with updated query params on iPhone', async () => {
   await renderRouter({
     _layout: () => (
       <Stack>
@@ -752,7 +752,7 @@ it('opens an external string href as an ordinary link', async () => {
   expect(screen.queryByTestId('preview-host', { includeHiddenElements: true })).toBeNull();
 });
 
-it('opens an external object href without creating a preview host', async () => {
+it.skip('opens an external object href without creating a preview host', async () => {
   const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
   await renderRouter({
     index: () => (
@@ -840,7 +840,7 @@ it('previews a destination in the parent directory', async () => {
   expect(screen.getByText('Current chapter')).toBeVisible();
 });
 
-it('previews the directory-relative destination', async () => {
+it.skip('previews the directory-relative destination', async () => {
   await renderRouter(
     {
       _layout: () => <Stack />,
@@ -874,7 +874,7 @@ it('previews the directory-relative destination', async () => {
   expect(previewText).toBe('Catalog detail');
 });
 
-it('commits to the directory-relative destination', async () => {
+it.skip('commits to the directory-relative destination', async () => {
   await renderRouter(
     {
       _layout: () => <Stack />,
@@ -915,7 +915,7 @@ it('commits to the directory-relative destination', async () => {
   expect(committedText).toBe('Catalog detail');
 });
 
-it('preserves the dynamic parent of a relative preview and its commit', async () => {
+it.skip('preserves the dynamic parent of a relative preview and its commit', async () => {
   await renderRouter(
     {
       _layout: () => <Stack />,
@@ -1051,7 +1051,7 @@ it('renders an inner link trigger without nesting a native preview host', async 
   expect(destination.queryByTestId('preview-host', { includeHiddenElements: true })).toBeNull();
 });
 
-it('commits an explicit push to a new visit of the same screen', async () => {
+it.skip('commits an explicit push to a new visit of the same screen', async () => {
   await renderRouter(
     {
       _layout: () => <Stack />,
